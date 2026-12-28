@@ -9,7 +9,7 @@ import {
 
 const ajv = new Ajv({ allErrors: true });
 
-test.describe('API REST ServeRest — Contratos JSON Schema, JWT, CRUD & Edge Cases', () => {
+test.describe.serial('API REST ServeRest — Contratos JSON Schema, JWT, CRUD & Edge Cases', () => {
   const uniqueId = `${Date.now()}_${Math.floor(Math.random() * 10000)}`;
   const adminEmail = `qa.obata.${uniqueId}@teste.com`;
   const adminPassword = 'QaPassword@2026';

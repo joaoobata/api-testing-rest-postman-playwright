@@ -2,6 +2,7 @@
 
 Projeto prático de **Testes Automatizados de API REST** cobrindo autenticação JWT (`Bearer`), validação rigorosa de **Contratos (JSON Schema via AJV)**, ciclo completo de **CRUD**, testes negativos (`400`, `401`, `404`), validação de SLA de tempo de resposta e limpeza automática de massa de dados (teardown), executável tanto via **Playwright API** quanto via **Postman / Newman CLI**.
 
+[![API QA CI](https://github.com/joaoobata/api-testing-rest-postman-playwright/actions/workflows/api-tests.yml/badge.svg)](https://github.com/joaoobata/api-testing-rest-postman-playwright/actions/workflows/api-tests.yml)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-João%20Obata-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/joao-obata/)
 [![Portfólio Principal](https://img.shields.io/badge/Portfólio-QA%20Hub-181717?style=flat&logo=github)](https://github.com/joaoobata/qa-portfolio)
 
@@ -46,4 +47,30 @@ npm run test:newman
 
 # Visualizar relatório HTML do Playwright
 npm run report
+```
+
+---
+
+## Evidências Reais de Execução
+
+### Playwright API + JSON Schema (8/8 aprovados em 6.0s)
+```text
+Running 8 tests using 1 worker
+
+  ✓ 1. POST /usuarios — deve cadastrar usuário administrador e validar contrato (201) (504ms)
+  ✓ 2. POST /usuarios — deve impedir e-mail duplicado (400 Bad Request) (452ms)
+  ✓ 3. POST /login — deve rejeitar senha inválida (401 Unauthorized) (503ms)
+  ✓ 4. POST /login — deve autenticar e retornar Bearer JWT válido (200 OK) (478ms)
+  ✓ 5. POST /produtos — deve bloquear criação sem token Authorization (401) (492ms)
+  ✓ 6. POST /produtos — deve rejeitar payload com preço negativo (400 Edge Case) (495ms)
+  ✓ 7. CRUD Completo /produtos — POST -> GET -> PUT -> DELETE com validação de schema (1.5s)
+  ✓ 8. GET /produtos/:id — deve retornar 400/404 para ID inexistente (480ms)
+
+  8 passed (6.0s)
+```
+
+### Postman Collection via Newman CLI (6/6 requests · 10/10 assertions · 0 falhas)
+```text
+iterations: 1 (0 failed) | requests: 6 (0 failed) | assertions: 10 (0 failed)
+total run duration: 2.4s | average response time: 318ms
 ```

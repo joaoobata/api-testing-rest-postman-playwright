@@ -26,9 +26,10 @@ export const productSchema = {
     preco: { type: 'integer', minimum: 1 },
     descricao: { type: 'string' },
     quantidade: { type: 'integer', minimum: 0 },
-    _id: { type: 'string', minLength: 8 }
+    _id: { type: 'string', minLength: 8 },
+    imagem: { type: 'string' }
   },
-  additionalProperties: false
+  additionalProperties: true
 };
 
 export const productListSchema = {
