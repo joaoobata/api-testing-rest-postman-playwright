@@ -1,0 +1,15 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  timeout: 30000,
+  retries: 1,
+  reporter: [['list'], ['html', { open: 'never' }]],
+  use: {
+    baseURL: 'https://serverest.dev',
+    extraHTTPHeaders: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json'
+    }
+  }
+});
